@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>碧華國小｜時光剪影</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --gold: #d4af37;
+            --text-gray: #b0b0b0;
+            --white: #ffffff;
+            --letterbox: 7vh;
+        }
+
+        /* 基礎設定 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-gray);
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 電影質感層 (Film Aesthetics) */
+        .film-grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Noise_Texture.png');
+            opacity: 0.05; pointer-events: none; z-index: 9999; mix-blend-mode: overlay;
+        }
+
+        .letterbox {
+            position: fixed; left: 0; width: 100%; height: var(--letterbox);
+            background: #000; z-index: 9998;
+        }
+        .lb-top { top: 0; }
+        .lb-bottom { bottom: 0; }
+
+        /* 視差首頁 (Hero Section) */
+        .hero {
+            position: relative; height: 100vh; width: 100%;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute; top: -10%; left: 0; width: 100%; height: 120%;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                              url('https://raw.githubusercontent.com/bhes109307-cpu/school/main/photo1.jfif');
+            background-size: cover; background-position: center;
+            z-index: -1; will-change: transform;
+        }
+
+        .hero-title {
+            text-align: center; z-index: 10;
+        }
+
+        .hero-title h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--white);
+            letter-spacing: 0.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .hero-title p {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.5rem; color: var(--gold);
+            letter-spacing: 0.3rem; opacity: 0.9;
+        }
+
+        /* 敘事章節 (Narrative Layout) */
+        .chapter {
+            padding: 15vh 10vw;
+            display: flex; align-items: center; justify-content: space-between;
+            min-height: 90vh; gap: 5vw;
+        }
+
+        .chapter:nth-child(even) { flex-direction: row-reverse; }
+
+        .text-box { flex: 1; max-width: 480px; }
+        .text-box h2 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 2.5rem; color: var(--gold);
+            margin-bottom: 2rem; position: relative;
+        }
+
+        .text-box h2::after {
+            content: ''; position: absolute; bottom: -10px; left: 0;
+            width: 50px; height: 1px; background: var(--gold);
+        }
+
+        .text-box p { font-size: 1.15rem; text-align: justify; }
+
+        /* 拍立得畫框 (Polaroid Aesthetic) */
+        .image-box { flex: 1.2; display: flex; justify-content: center; }
+        
+        .polaroid {
+            background: #fff; padding: 18px 18px 50px 18px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .chapter:nth-child(odd) .polaroid { transform: rotate(2deg); }
+        .chapter:nth-child(even) .polaroid { transform: rotate(-2deg); }
+
+        .polaroid img {
+            width: 100%; height: auto; max-height: 450px;
+            object-fit: cover; filter: contrast(1.05) saturate(0.9);
+        }
+
+        /* 滾動動畫 (Scroll Reveal) */
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1.2s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* 頁尾 */
+        footer {
+            padding: 10vh 0 calc(var(--letterbox) + 5vh) 0;
+            text-align: center; border-top: 1px solid #222;
+        }
+        footer p { font-family: 'Noto Serif TC', serif; color: #666; font-size: 0.85rem; letter-spacing: 2px; }
+
+        /* RWD 響應式優化 */
+        @media (max-width: 900px) {
+            .chapter { flex-direction: column !important; padding: 10vh 8vw; text-align: center; }
+            .text-box { max-width: 100%; margin-bottom: 3rem; }
+            .text-box h2::after { left: 50%; transform: translateX(-50%); }
+            .polaroid { transform: rotate(0deg) !important; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="film-grain"></div>
+    <div class="letterbox lb-top"></div>
+    <div class="letterbox lb-bottom"></div>
+
+    <section class="hero">
+        <div class="parallax-bg" id="heroBg"></div>
+        <div class="hero-title reveal">
+            <h1>碧華國小</h1>
+            <p>記憶中的那一抹金黃</p>
+        </div>
+    </section>
+
+    <section class="chapter">
+        <div class="text-box reveal">
+            <h2>校園。晨曦</h2>
+            <p>碧華國小的校門口，承載著無數三重孩子的童年。當清晨的第一縷陽光灑落，紅磚與綠意交織，開啟了一天的知識旅程。這裡不只是學習的殿堂，更是夢想啟航的港灣。</p>
+        </div>
+        <div class="image-box reveal" style="transition-delay: 0.2s;">
+            <div class="polaroid">
+                <img src="https://raw.githubusercontent.com/bhes109307-cpu/school/main/photo2.png" alt="校園晨曦">
+            </div>
+        </div>
+    </section>
+
+    <section class="chapter">
+        <div class="text-box reveal">
+            <h2>迴廊。讀秒</h2>
+            <p>漫步在長廊，空氣中彷彿還迴盪著下課時的嬉鬧聲。每一扇窗框，都曾框住過望向天空的稚氣臉龐。在這裡，我們學會了閱讀世界，也學會了在時光的縫隙中尋找驚喜。</p>
+        </div>
+        <div class="image-box reveal" style="transition-delay: 0.2s;">
+            <div class="polaroid">
+                <img src="https://raw.githubusercontent.com/bhes109307-cpu/school/main/photo3.jfif" alt="迴廊故事">
+            </div>
+        </div>
+    </section>
+
+    <section class="chapter">
+        <div class="text-box reveal">
+            <h2>汗水。驕陽</h2>
+            <p>操場上的紅土，記錄了每一次接力賽的全力以赴。在蟬鳴陣陣的午後，那是關於榮譽與友誼的對話。汗水滴落在這片土地上，凝結成日後最堅毅的性格。</p>
+        </div>
+        <div class="image-box reveal" style="transition-delay: 0.2s;">
+            <div class="polaroid">
+                <img src="https://raw.githubusercontent.com/bhes109307-cpu/school/main/photo4.png" alt="操場活力">
+            </div>
+        </div>
+    </section>
+
+    <section class="chapter">
+        <div class="text-box reveal">
+            <h2>傳承。光輝</h2>
+            <p>時光流轉，光榮人代代傳承。無論身處何方，母校的鐘聲永遠在心中輕響。這份屬於光榮的驕傲，將隨著歷史的長河，繼續在三重的土地上閃耀。</p>
+        </div>
+        <div class="image-box reveal" style="transition-delay: 0.2s;">
+            <div class="polaroid">
+                <img src="https://raw.githubusercontent.com/bhes109307-cpu/school/main/photo5.jfif" alt="永恆傳承">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>【翊華程式設計 | 網頁與作品及製作】</p>
+    </footer>
+
+    <script>
+        // 視差滾動 (Parallax)
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.pageYOffset;
+            const heroBg = document.getElementById('heroBg');
+            heroBg.style.transform = `translateY(${scrollPos * 0.4}px)`;
+        });
+
+        // 滾動揭示 (Scroll Reveal)
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
